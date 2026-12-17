@@ -9,6 +9,10 @@ on:
       - README.md
       - LICENSE
 
+  # Rebuild daily to pick up new monograph releases from tcc-public
+  schedule:
+    - cron: "17 9 * * *"
+
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
@@ -44,6 +48,24 @@ jobs:
         with:
           ruby-version: 3.3
           bundler-cache: true
+
+      # Replaces tcc/monografia.pdf with the one from the newest tcc-public release
+      # (pre-releases included). On any failure, the committed PDF is kept.
+      - name: Fetch latest monograph
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          repo=O-Carneiro/tcc-public
+          tmp="$(mktemp -d)"
+          if tag="$(gh api "repos/$repo/releases" --jq '[.[] | select((.draft | not) and any(.assets[]; .name == "monografia.pdf"))] | sort_by(.published_at) | last | .tag_name // empty')" &&
+            [ -n "$tag" ] &&
+            gh release download "$tag" -R "$repo" -p monografia.pdf -D "$tmp" &&
+            [ "$(head -c 5 "$tmp/monografia.pdf")" = "%PDF-" ]; then
+            mv "$tmp/monografia.pdf" tcc/monografia.pdf
+            echo "Using monografia.pdf from $tag"
+          else
+            echo "::warning::Could not fetch monografia.pdf from $repo, using the committed copy"
+          fi
 
       - name: Build site
         run: bundle exec jekyll b -d "_site${{ steps.pages.outputs.base_path }}"
