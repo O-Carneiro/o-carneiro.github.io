@@ -24,7 +24,7 @@ O kworkflow (kw), ferramenta para o desenvolvimento do kernel Linux, registra o 
 ## Material
 
 - [Monografia (PDF)](/tcc/monografia.pdf)
-- [Repositório do trabalho (texto, código e validação)](https://github.com/O-Carneiro/tcc-public), com as versões mais recentes da monografia nas [releases](https://github.com/O-Carneiro/tcc-public/releases)
-- [Fork do kworkflow, branch `telemetry`](https://github.com/O-Carneiro/kworkflow/tree/telemetry)
-- [kw_telemetry (cliente, Collector e backend)](https://github.com/O-Carneiro/kw_telemetry) ([releases](https://github.com/O-Carneiro/kw_telemetry/releases))
+- **Monografia:** versões mais recentes nas [releases do tcc-public](https://github.com/O-Carneiro/tcc-public/releases) ([repositório](https://github.com/O-Carneiro/tcc-public), com texto, código e validação)
+- **Plugin do kw (kw_tele):** [releases](https://github.com/O-Carneiro/kw_telemetry/releases) ([repositório](https://github.com/O-Carneiro/kw_telemetry), com o cliente, o Collector e o backend)
+- **Código do projeto:** [meu fork do kworkflow, branch `telemetry`](https://github.com/O-Carneiro/kworkflow/tree/telemetry)
 - [Proposta do TCC](/posts/proposta-TCC/)
